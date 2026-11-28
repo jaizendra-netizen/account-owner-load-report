@@ -1,0 +1,29 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/account_owner_load_report'
+
+args = ARGV.dup
+if args.empty? || args.include?('-h') || args.include?('--help')
+  warn "usage: account-owner-load-report accounts.csv [--limit 4]\n" \
+       "CSV columns: account, owner, tier (1, 2 or 3). More: https://www.onegtmlab.dev/glossary/account-based-marketing"
+  exit 2
+end
+file = args.shift
+limit = nil
+begin
+  until args.empty?
+    flag = args.shift
+    val = args.shift or abort "error: #{flag} needs a value"
+    case flag
+    when '--limit'
+      raise ArgumentError, "bad --limit #{val.inspect}, expected a whole number of 1 or more" unless val.match?(/\A[1-9]\d*\z/)
+
+      limit = Integer(val)
+    else abort "error: unknown option #{flag}"
+    end
+  end
+  print AccountOwnerLoadReport.render(AccountOwnerLoadReport.from_csv(File.read(file), limit: limit), limit: limit)
+rescue ArgumentError, Errno::ENOENT, CSV::MalformedCSVError => e
+  abort "error: #{e.message}"
+end

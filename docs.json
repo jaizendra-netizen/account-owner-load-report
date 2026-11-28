@@ -1,0 +1,10 @@
+{
+  "name": "account-owner-load-report",
+  "description": "Ruby CLI and library: accounts per owner, tier 1 accounts, share of the book and an over-limit flag from a CSV of account owners.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
